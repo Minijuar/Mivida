@@ -8,30 +8,36 @@
 </head>
 <body>
 
-<!-- Partículas -->
+<!-- Overlay invisible para iniciar música -->
+<div id="startOverlay" style="
+  position:fixed; top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(255,255,255,0);
+  z-index:1000; cursor:pointer;
+"></div>
+
+<!-- Contenedor de partículas -->
 <div id="tsparticles"></div>
 
-<!-- Música de fondo -->
-<audio id="music" src="musica.mp3" autoplay loop></audio>
+<!-- Ramo de margaritas -->
+<div class="bouquet" id="bouquet">
+  <img src="images/margarita.png" alt="margarita">
+  <img src="images/margarita.png" alt="margarita">
+  <img src="images/margarita.png" alt="margarita">
+  <img src="images/margarita.png" alt="margarita">
+</div>
 
-<!-- Sección del ramo y mensajes -->
-<section class="section-bouquet">
-  <div class="bouquet" id="bouquet">
-    <img src="images/margarita.png" alt="margarita">
-    <img src="images/margarita.png" alt="margarita">
-    <img src="images/margarita.png" alt="margarita">
-    <img src="images/margarita.png" alt="margarita">
-  </div>
-  <div class="text-overlay" id="container"></div>
-</section>
+<!-- Contenedor de mensajes -->
+<div class="container" id="container"></div>
 
-<!-- Minijuego -->
-<section class="section-game">
-  <div id="gameArea"></div>
-</section>
+<!-- Mini juego de atrapar corazones -->
+<div id="gameArea"></div>
 
 <!-- Mensaje final -->
 <div id="teamo">Te amo 💖</div>
+
+<!-- Música de fondo -->
+<audio id="music" src="musica.mp3" loop></audio>
 
 <!-- Scripts -->
 <script src="script.js"></script>

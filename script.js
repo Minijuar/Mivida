@@ -121,3 +121,16 @@ document.addEventListener("deviceorientation",(e)=>{
   const y = e.beta / 2;
   bouquet.style.transform = `translateX(-50%) translateY(${y}px) rotateX(${y}deg) rotateY(${x}deg)`;
 });
+// ===== Overlay para autoplay de música =====
+const overlay = document.getElementById("startOverlay");
+const music = document.getElementById("music");
+
+// Al primer clic o toque, inicia música y oculta overlay
+overlay.addEventListener("click", () => {
+    music.play().catch(e => console.log("No se pudo reproducir:", e));
+    overlay.style.display = "none";
+});
+overlay.addEventListener("touchstart", () => {
+    music.play().catch(e => console.log("No se pudo reproducir:", e));
+    overlay.style.display = "none";
+});
