@@ -1,0 +1,149 @@
+/* Reset básico */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', sans-serif;}
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  overflow-y:auto;
+  background: linear-gradient(120deg,#ffdde1,#ee9ca7);
+  transition: background 5s linear;
+  scroll-behavior:smooth;
+  touch-action: manipulation;
+  position: relative;
+}
+
+/* Partículas */
+#tsparticles{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* Sección del ramo */
+.section-bouquet{
+  position: relative;
+  width: 100%;
+  height: 400px;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.bouquet{
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 450px;
+  height: 300px;
+  z-index:1;
+  transition: transform 0.1s;
+}
+
+.bouquet img{
+  position:absolute;
+}
+.bouquet img:nth-child(1){top:60px; left:90px; width:90px; height:90px;}
+.bouquet img:nth-child(2){top:90px; left:40px; width:70px; height:70px;}
+.bouquet img:nth-child(3){top:100px; left:140px; width:78px; height:78px;}
+.bouquet img:nth-child(4){top:130px; left:75px; width:65px; height:65px;}
+
+@keyframes bouquetFloat{
+  0%,100%{transform:translate(-50%,0);}
+  50%{transform:translate(-50%,-15px);}
+}
+.bouquet{
+  animation: bouquetFloat 4s ease-in-out infinite;
+}
+
+/* Texto sobre ramo */
+.text-overlay{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255,255,255,0.7);
+  padding: 20px 30px;
+  border-radius: 15px;
+  max-width: 700px;
+  font-size: 1.2rem;
+  z-index:5;
+  text-align: center;
+}
+
+/* Minijuego */
+.section-game{
+  position: relative;
+  width: 100%;
+  height: 250px;
+  margin-top: 120px;
+  text-align: center;
+}
+#gameArea{
+  position: relative;
+  width: 90%;
+  max-width: 700px;
+  height: 100%;
+  margin: auto;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:0 15px 30px rgba(0,0,0,0.15);
+  z-index:2;
+}
+
+/* Mensajes */
+.message{
+  font-size:1.2em;
+  line-height:1.7;
+  margin-bottom:15px;
+  opacity:0;
+  display:inline-block;
+  transform:translateY(20px);
+}
+.fadeSlide{
+  animation: fadeSlideIn 1s forwards;
+}
+@keyframes fadeSlideIn{
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* Corazones y pétalos flotando */
+.heart,.petal{
+  position:absolute;
+  pointer-events:none;
+  user-select:none;
+  font-size:20px;
+  opacity:0.7;
+}
+
+/* Mensaje final */
+#teamo{
+  font-size:5em;
+  font-weight:bold;
+  color:#ff1a75;
+  text-shadow:0 0 15px #ff4d6d,0 0 30px #ff66aa;
+  opacity:0;
+  transform:scale(0.5);
+  animation: zoom 1.2s forwards;
+  text-align:center;
+  margin:50px 0;
+  position:relative;
+  z-index:2;
+}
+@keyframes zoom{
+  to{opacity:1; transform:scale(1);}
+}
+
+/* Glow */
+.glow{
+  text-shadow: 0 0 10px #ff1a75, 0 0 20px #ff4d6d, 0 0 30px #ff66aa;
+  transition: all 0.3s ease;
+}
+.glow:hover{
+  text-shadow: 0 0 20px #ff1a75, 0 0 40px #ff4d6d, 0 0 60px #ff66aa;
+  transform: scale(1.05);
+}
